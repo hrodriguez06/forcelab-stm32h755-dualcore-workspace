@@ -117,10 +117,15 @@ cmake --build --preset release
 Conecta tu placa **NUCLEO-H755ZI-Q** por USB (puerto ST-LINK):
 
 ### A. Flasheo Dual-Core automático
-Desde la raíz del proyecto específico o desde la raíz del workspace:
+Desde la carpeta del proyecto (no desde la raíz del workspace, donde falla con `no firmware project here`):
 ```powershell
-# Flashea automáticamente CM7 en Bank 1 y CM4 en Bank 2
+cd 02_firmware_projects/prj_04_adc_dma_bm_eth
+
+# Flashea automáticamente CM7 en Bank 1 y CM4 en Bank 2 (usa el build del preset debug)
 python tools/flash.py
+
+# Ver los comandos sin tocar la placa
+python tools/flash.py --dry-run
 ```
 
 ### B. Monitor Serial ST-Link (VCP)
@@ -132,8 +137,9 @@ python tools/monitor.py
 ### C. Prueba de Red Ethernet (Ping + UDP Echo)
 Para proyectos que utilicen lwIP (ej. `prj_04`, `prj_05`, `prj_06`):
 ```powershell
-python tools/net_check.py 192.168.1.50
+python tools/net_check.py --host 192.168.1.150
 ```
+La IP estática por defecto del firmware es `192.168.1.150` (máscara `255.255.255.0`, gateway `192.168.1.1`); el PC debe estar en la misma subred.
 
 ---
 
@@ -198,4 +204,4 @@ Usa mensajes claros, en minúsculas y con prefijos de tipo:
 
 ### ❓ ST-Link no detecta la placa o el target no responde
 * **Causa:** Placa en estado de bajo consumo o debugger bloqueado en dual-core.
-* **Solución:** Mantén presionado el botón negro de **RESET** en la placa Nucleo, ejecuta `python tools/flash.py` y suelta el botón cuando comience la conexión.
+* **Solución:** Mantén presionado el botón negro de **RESET** en la placa Nucleo, ejecuta `python tools/flash.py` desde la carpeta del proyecto y suelta el botón cuando comience la conexión.
