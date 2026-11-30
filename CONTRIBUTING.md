@@ -117,10 +117,15 @@ cmake --build --preset release
 Connect your **NUCLEO-H755ZI-Q** board via the ST-LINK USB port:
 
 ### A. Automatic Dual-Core Flash
-Run from either the project directory or the workspace root:
+Run from the project directory (not the workspace root, where it fails with `no firmware project here`):
 ```powershell
-# Programs CM7 into Flash Bank 1 and CM4 into Flash Bank 2
+cd 02_firmware_projects/prj_04_adc_dma_bm_eth
+
+# Programs CM7 into Flash Bank 1 and CM4 into Flash Bank 2 (uses the debug preset build)
 python tools/flash.py
+
+# Show the commands without touching the board
+python tools/flash.py --dry-run
 ```
 
 ### B. ST-LINK Virtual COM Port (VCP) Monitor
@@ -132,8 +137,9 @@ python tools/monitor.py
 ### C. Ethernet Network Check (Ping + UDP Echo)
 For projects using lwIP (e.g., `prj_04`, `prj_05`, `prj_06`):
 ```powershell
-python tools/net_check.py 192.168.1.50
+python tools/net_check.py --host 192.168.1.150
 ```
+The firmware's default static IP is `192.168.1.150` (netmask `255.255.255.0`, gateway `192.168.1.1`); the PC must be on the same subnet.
 
 ---
 
@@ -198,4 +204,4 @@ Write concise commit subjects with typed scopes:
 
 ### ❓ ST-LINK fails to connect or target is halted
 * **Root Cause:** Microcontroller is in low-power sleep mode or debug interface is blocked during dual-core lockup.
-* **Fix:** Hold down the black **USER RESET** button on the Nucleo board, execute `python tools/flash.py`, and release the button as soon as OpenOCD / STM32CubeProgrammer initiates connection.
+* **Fix:** Hold down the black **USER RESET** button on the Nucleo board, execute `python tools/flash.py` from the project directory, and release the button as soon as OpenOCD / STM32CubeProgrammer initiates connection.
